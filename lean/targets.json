@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-173854-6BDF-FreewanHayajnehConjectureTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M_n(\\mathbb C)$ be the complex $n\\times n$ matrices and let $P_n$ be the cone of positive definite matrices. For $X,Y\\in P_n$ and $t\\in[0,1]$, define the weighted geometric mean by\n$$\nX\\#_tY=X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^tX^{1/2}.\n$$\nFor every pair of positive integers $n,m$, every two families $A_i,B_i\\in P_n$ ($1\\le i\\le m$), all $t\\in[0,1]$, $r\\in\\mathbb R$ with $2r\\ge1$, $p>0$, and every unitarily invariant norm $\\lVert\\!\\lvert\\cdot\\rvert\\!\\rVert$ on $M_n(\\mathbb C)$, is the following inequality true?\n$$\n\\left\\lVert\\!\\left\\lvert\\sum_{i=1}^m (A_i^2\\#_t B_i^2)^r\\right\\rvert\\!\\right\\rVert\n\\le\n\\left\\lVert\\!\\left\\lvert\n\\left[\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n \\left(\\sum_{i=1}^m B_i\\right)^{2tpr}\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n\\right]^{1/p}\n\\right\\rvert\\!\\right\\rVert.\n$$",
+          "title": "Freewan–Hayajneh Conjecture 2 on weighted geometric means and sums under unitarily invariant norms",
+          "value": "The conjecture asks for a uniform norm comparison between sums of powers of weighted matrix geometric means and the corresponding power of a product built from the aggregate inputs."
+        },
+        "zh": {
+          "statement": "设 $M_n(\\mathbb C)$ 为 $n\\times n$ 复矩阵空间，$P_n$ 为正定矩阵锥。对 $X,Y\\in P_n$ 及 $t\\in[0,1]$，定义加权几何均值\n$$\nX\\#_tY=X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^tX^{1/2}.\n$$\n问对任意正整数 $n,m$、任意两族正定矩阵 $A_i,B_i\\in P_n$（$1\\le i\\le m$）、任意 $t\\in[0,1]$、满足 $2r\\ge1$ 的实数 $r$、任意 $p>0$ 及 $M_n(\\mathbb C)$ 上任意酉不变范数 $\\lVert\\!\\lvert\\cdot\\rvert\\!\\rVert$，下列不等式是否成立？\n$$\n\\left\\lVert\\!\\left\\lvert\\sum_{i=1}^m (A_i^2\\#_t B_i^2)^r\\right\\rvert\\!\\right\\rVert\n\\le\n\\left\\lVert\\!\\left\\lvert\n\\left[\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n \\left(\\sum_{i=1}^m B_i\\right)^{2tpr}\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n\\right]^{1/p}\n\\right\\rvert\\!\\right\\rVert.\n$$",
+          "title": "Freewan–Hayajneh 猜想 2：酉不变范数下加权几何均值之和的不等式",
+          "value": "该猜想要求对所有酉不变范数比较加权矩阵几何均值的幂之和与由两族矩阵总和构成的三因子乘积的幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. Freewan",
+          "M. Hayajneh"
+        ],
+        "locator": "Conjecture 2, printed p. 194 of Mathematical Inequalities & Applications 27 (2024), 193–200.",
+        "path": "README.md",
+        "prior_credit": "Freewan and Hayajneh first proposed the inequality in their 2023 paper and restated it in 2024. Trureturing refutes the universal claim using two pairs of two-by-two positive definite matrices. The fixed Lean declaration and its parameters are recorded in the proof reference.",
+        "revision": "a3743a4a0d2e7f4d7880557cdf5fec3928c203df",
+        "sha256": "05e53690b14f611a8b8a5c7b18c9901d1841e02662779567797dfe0cb87fa7cf"
+      },
+      "state": "preparing",
+      "target_digest": "35075c6e1dc4d964aabd2a269d5f465935b07c6df29b976da055a1b562b9d2af"
+    }
+  }
 }
