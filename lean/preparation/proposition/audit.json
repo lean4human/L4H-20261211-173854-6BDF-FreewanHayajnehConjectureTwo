@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The additional zero dimension is trivial because every matrix is zero there. Family length one is included.",
+      "clause": "matrix-families",
+      "conclusion": "The family indices supply precisely the two sums and the paired summands in the comparison.",
+      "definitions": "Complex square matrices are indexed by the dimension, and positive definiteness has the usual strict Hermitian meaning.",
+      "dependencies": "Mathlib supplies finite matrix indices, finite sums, and positive definiteness over the complex numbers.",
+      "hypotheses": "Every matrix in each family is positive definite. The explicit lower bound on family length keeps both sums nonempty.",
+      "nonvacuity": "For any positive dimension and nonempty family length, taking all entries to be identity matrices gives admissible families.",
+      "quantifiers": "Both matrix dimension and family length are arbitrary, and both families share the same finite index set.",
+      "scope_and_credit": "The family hypotheses come from Freewan and Hayajneh’s conjecture. The zero-dimensional convention belongs to the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero can occur at a weight endpoint, where the spectral power of a positive definite matrix gives the identity.",
+      "clause": "spectral-powers",
+      "conclusion": "The same real spectral power operation gives the power within each summand, each factor on the right, and the outside reciprocal power.",
+      "definitions": "For positive definite matrices the continuous functional calculus applies scalar real powers to the positive spectrum.",
+      "dependencies": "The target calls the Mathlib continuous functional calculus with scalar base and exponent both real.",
+      "hypotheses": "Hermitian positive definite matrices have positive definite squares and nonempty sums. The outer factors in each congruence are Hermitian, positive definite and invertible, hence each congruence remains positive definite.",
+      "nonvacuity": "Positive identity matrices admit every real power and provide a direct instance of this spectral definition.",
+      "quantifiers": "The definition takes an arbitrary real exponent and applies it where the conjecture uses real powers.",
+      "scope_and_credit": "The same matrix power convention gives the real exponents used by the authors on pages one hundred ninety-three and one hundred ninety-four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weights zero and one give the first and second inputs, respectively, on the positive definite domain.",
+      "clause": "weighted-mean",
+      "conclusion": "This is the weighted mean appearing inside each summand before the outer power is taken.",
+      "definitions": "Two outer positive square roots of the first input surround a power of the congruence of the second input by inverse square roots.",
+      "dependencies": "All four powers of the first input and the power of the inner product use the same Mathlib-based spectral power definition.",
+      "hypotheses": "Positive definiteness of the two inputs justifies both inverse square roots and the power of the inner positive definite matrix.",
+      "nonvacuity": "The mean of two identities exists at every admissible weight, including both endpoints.",
+      "quantifiers": "The weighted mean is applied to each pair of input squares at the same universally quantified real weight.",
+      "scope_and_credit": "This is the weighted geometric mean defined at the start of the authors’ paper and used in their second conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both weight endpoints and the lower outer exponent of one half are included, and the reciprocal-power parameter excludes zero.",
+      "clause": "real-parameters",
+      "conclusion": "The full inequality is asserted for all three parameters satisfying those conditions.",
+      "definitions": "The bounds quantify the mean weight, the outer power on the left, and the positive reciprocal-power parameter on the right.",
+      "dependencies": "The target records only real order and arithmetic in these hypotheses. The paper’s previously proved range is stated separately on page one hundred ninety-four.",
+      "hypotheses": "The weight lies in the closed unit interval, twice the outer exponent is at least one, and the remaining parameter is strictly positive.",
+      "nonvacuity": "Weight and outer exponent one half together with reciprocal-power parameter two meet the full conjecture’s bounds.",
+      "quantifiers": "The weight and both power parameters are universally quantified over real numbers subject to their displayed bounds.",
+      "scope_and_credit": "The published conjecture gives the complete range. Equation Four reports the earlier proof at weight one half, outer exponent at least one, and product of the power parameters at least one. Theorem Two of the 2024 paper proves that range again with a block-matrix bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the norm axioms give zero on the unique matrix. Identity multipliers satisfy the invariance law at every size.",
+      "clause": "unitary-norm",
+      "conclusion": "One and the same arbitrary norm evaluates the matrix on each side of the comparison.",
+      "definitions": "The Lean structure records nonnegativity, definiteness, the triangle inequality, complex absolute homogeneity, and two-sided unitary invariance.",
+      "dependencies": "Mathlib supplies scalar norms, matrix multiplication, and the subgroup of complex unitary matrices.",
+      "hypotheses": "Each multiplier has a unitary membership proof through the subtype. The definition requires no normalization.",
+      "nonvacuity": "The Euclidean operator norm is an instance of the quantified structure and is the norm used in the fixed counterexample.",
+      "quantifiers": "The conjecture ranges over every norm of the given size, and the invariance law ranges over two independent unitary multipliers and every matrix.",
+      "scope_and_credit": "The arbitrary unitarily invariant norm is part of the authors’ statement. The counterexample’s choice of operator norm is from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No reordering of the three factors is required for the endpoint weights. In zero dimension both norm values vanish.",
+      "clause": "comparison",
+      "conclusion": "The left norm is at most the right norm. The first family sum occurs at both ends with exponent given by one minus the weight times the two power parameters. The middle factor uses the second family sum with exponent twice the weight times those power parameters. Only the full ordered product has the reciprocal power.",
+      "definitions": "The left sums the powers of weighted means of paired squares. The right takes the reciprocal power of the complete three-factor product.",
+      "dependencies": "The comparison uses matrix multiplication in the written order, real spectral powers, a finite sum, and a real comparison of norm values.",
+      "hypotheses": "Each argument uses the same dimension and families. The weights and both power parameters meet the preceding universal hypotheses.",
+      "nonvacuity": "The fixed counterexample has dimension and family length two, with admissible parameters and a strict reverse inequality under the Euclidean operator norm.",
+      "quantifiers": "The comparison follows the quantifiers for both families, dimensions, three real parameters, and an arbitrary unitarily invariant norm.",
+      "scope_and_credit": "The displayed positive-direction proposition belongs to Freewan and Hayajneh. The separate fixed declaration by TrureTuring proves its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4c5de9922c072a9fb9c980ce846cdda7310a199cba6778f440bcfb737765504",
+  "repository": "lean4human/L4H-20261211-173854-6BDF-FreewanHayajnehConjectureTwo",
+  "reviewer_operation": "site-review-sfGydDMt7jp9Tjdi4KAWfhbqV0uMMpMEbCZw_Yph8Zg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete conjecture on printed page one hundred ninety-four was compared with both decoded statements and the frozen manuscript and target. The positive definite families, all real parameter bounds, arbitrary unitarily invariant norm, paired squares, sum, ordered aggregate product and comparison direction each have a checked counterpart. The definitions on the preceding page and the harmless zero-dimensional Lean case are accounted for. The paper identifies the earlier work in its discussion of the proved restricted range and states the independently numbered generalization on the next page.",
+  "source_digest": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2",
+  "target_id": "proposition"
+}
