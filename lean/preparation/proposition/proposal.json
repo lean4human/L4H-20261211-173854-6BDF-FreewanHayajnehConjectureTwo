@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of positive integers $n,m$, every two families $A_i,B_i\\in P_n$ ($1\\le i\\le m$)",
+      "id": "matrix-families",
+      "lean_fragment": "∀ (n m : ℕ), 1 ≤ m → ∀ A B : Fin m → Matrix (Fin n) (Fin n) ℂ,\n    (∀ i, (A i).PosDef) → (∀ i, (B i).PosDef) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Real matrix powers are defined by spectral functional calculus.",
+      "id": "spectral-powers",
+      "lean_fragment": "noncomputable def FreewanHayajnehMatrixPower {n : ℕ}\n    (X : Matrix (Fin n) (Fin n) ℂ) (q : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun x : ℝ => x ^ q) X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "define the weighted geometric mean by\n$$\nX\\#_tY=X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^tX^{1/2}.\n$$",
+      "id": "weighted-mean",
+      "lean_fragment": "noncomputable def FreewanHayajnehWeightedMean {n : ℕ}\n    (X Y : Matrix (Fin n) (Fin n) ℂ) (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  FreewanHayajnehMatrixPower X (1 / 2) *\n    FreewanHayajnehMatrixPower\n      (FreewanHayajnehMatrixPower X (-1 / 2) * Y *\n        FreewanHayajnehMatrixPower X (-1 / 2)) t *\n    FreewanHayajnehMatrixPower X (1 / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all $t\\in[0,1]$, $r\\in\\mathbb R$ with $2r\\ge1$, $p>0$",
+      "id": "real-parameters",
+      "lean_fragment": "∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∀ r : ℝ, 1 ≤ 2 * r → ∀ p : ℝ, 0 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A unitarily invariant norm satisfies $\\lVert\\!\\lvert UXV\\rvert\\!\\rVert=\\lVert\\!\\lvert X\\rvert\\!\\rVert$ for all unitary $U,V$ and all $X$, in addition to the usual norm axioms.",
+      "id": "unitary-norm",
+      "lean_fragment": "structure FreewanHayajnehUINorm (n : ℕ) where\n  N : Matrix (Fin n) (Fin n) ℂ → ℝ\n  nonneg : ∀ X, 0 ≤ N X\n  eq_zero_iff : ∀ X, N X = 0 ↔ X = 0\n  add_le : ∀ X Y, N (X + Y) ≤ N X + N Y\n  smul_eq : ∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X\n  unitary_invariant : ∀ (U V : Matrix.unitaryGroup (Fin n) ℂ) X,\n    N (U.val * X * V.val) = N X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\lVert\\!\\left\\lvert\\sum_{i=1}^m (A_i^2\\#_t B_i^2)^r\\right\\rvert\\!\\right\\rVert\n\\le\n\\left\\lVert\\!\\left\\lvert\n\\left[\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n \\left(\\sum_{i=1}^m B_i\\right)^{2tpr}\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n\\right]^{1/p}\n\\right\\rvert\\!\\right\\rVert.\n$$",
+      "id": "comparison",
+      "lean_fragment": "∀ N : FreewanHayajnehUINorm n,\n      N.N (∑ i, FreewanHayajnehMatrixPower\n        (FreewanHayajnehWeightedMean (A i ^ 2) (B i ^ 2) t) r) ≤\n      N.N (FreewanHayajnehMatrixPower\n        (FreewanHayajnehMatrixPower (∑ i, A i) ((1 - t) * p * r) *\n          FreewanHayajnehMatrixPower (∑ i, B i) (2 * t * p * r) *\n          FreewanHayajnehMatrixPower (∑ i, A i) ((1 - t) * p * r)) (1 / p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d38b46732a6bc7c3f6ad5a3831458eaa2e6c685c",
+  "reading": {
+    "en": {
+      "contribution": "The formalization retains every nonempty finite family of complex positive definite matrices, the full range of the three real parameters, and every unitarily invariant norm. It records the conjectured comparison so that a proof or a counterexample can address the entire assertion.",
+      "credit": "Shaima’a Freewan and Mostafa Hayajneh state the full conjecture on printed page one hundred ninety-four of their two thousand twenty-four article. They cite their two thousand twenty-three article for the proof with weight one half, outer exponent at least one, and the product of the two power parameters at least one. Trureturing later refuted the full conjecture with two pairs of two-by-two positive definite matrices.",
+      "motivation": "The conjecture asks when a single product formed from the two family sums controls the norm of a sum of powers of their paired weighted matrix geometric means. It seeks a comparison across every weight in the closed unit interval and across a broader range of power parameters than the case proved in the paper.",
+      "statement": "Let $M_n(\\mathbb C)$ be the complex $n\\times n$ matrices and let $P_n$ be the cone of positive definite matrices. For $X,Y\\in P_n$ and $t\\in[0,1]$, define the weighted geometric mean by\n$$\nX\\#_tY=X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^tX^{1/2}.\n$$\nFor every pair of positive integers $n,m$, every two families $A_i,B_i\\in P_n$ ($1\\le i\\le m$), all $t\\in[0,1]$, $r\\in\\mathbb R$ with $2r\\ge1$, $p>0$, and every unitarily invariant norm $\\lVert\\!\\lvert\\cdot\\rvert\\!\\rVert$ on $M_n(\\mathbb C)$, is the following inequality true?\n$$\n\\left\\lVert\\!\\left\\lvert\\sum_{i=1}^m (A_i^2\\#_t B_i^2)^r\\right\\rvert\\!\\right\\rVert\n\\le\n\\left\\lVert\\!\\left\\lvert\n\\left[\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n \\left(\\sum_{i=1}^m B_i\\right)^{2tpr}\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n\\right]^{1/p}\n\\right\\rvert\\!\\right\\rVert.\n$$",
+      "title": "Freewan–Hayajneh Conjecture 2 on weighted geometric means and sums under unitarily invariant norms"
+    },
+    "zh": {
+      "contribution": "形式化保留任意两族非空有限复正定矩阵、三个实参数的完整范围和所有酉不变范数，以同一命题承载对完整猜想的证明或反例。",
+      "credit": "Shaima’a Freewan 和 Mostafa Hayajneh 在二〇二四年论文的印刷页第一百九十四页陈述完整猜想。他们引用二〇二三年论文中对权重等于二分之一、外层指数至少为一、两个幂参数的乘积至少为一这一受限范围的证明。Trureturing 随后用两对二阶正定矩阵否证了完整猜想。",
+      "motivation": "该猜想询问，两族正定矩阵分别求和后构成的乘积，其相应次幂的范数能否控制逐对取加权矩阵几何均值再取幂求和所得矩阵的范数。它把论文已证情形的参数范围扩大到整个闭单位区间的权重和更广的幂指数范围。",
+      "statement": "设 $M_n(\\mathbb C)$ 为 $n\\times n$ 复矩阵空间，$P_n$ 为正定矩阵锥。对 $X,Y\\in P_n$ 及 $t\\in[0,1]$，定义加权几何均值\n$$\nX\\#_tY=X^{1/2}\\bigl(X^{-1/2}YX^{-1/2}\\bigr)^tX^{1/2}.\n$$\n问对任意正整数 $n,m$、任意两族正定矩阵 $A_i,B_i\\in P_n$（$1\\le i\\le m$）、任意 $t\\in[0,1]$、满足 $2r\\ge1$ 的实数 $r$、任意 $p>0$ 及 $M_n(\\mathbb C)$ 上任意酉不变范数 $\\lVert\\!\\lvert\\cdot\\rvert\\!\\rVert$，下列不等式是否成立？\n$$\n\\left\\lVert\\!\\left\\lvert\\sum_{i=1}^m (A_i^2\\#_t B_i^2)^r\\right\\rvert\\!\\right\\rVert\n\\le\n\\left\\lVert\\!\\left\\lvert\n\\left[\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n \\left(\\sum_{i=1}^m B_i\\right)^{2tpr}\n \\left(\\sum_{i=1}^m A_i\\right)^{(1-t)pr}\n\\right]^{1/p}\n\\right\\rvert\\!\\right\\rVert.\n$$",
+      "title": "Freewan–Hayajneh 猜想 2：酉不变范数下加权几何均值之和的不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-173854-6BDF-FreewanHayajnehConjectureTwo",
+  "review_scope": {
+    "boundary_cases": "The weight includes both endpoints and twice the outer exponent may equal one. The remaining parameter is positive, making its reciprocal valid. Lean also includes the empty matrix space, where the norm axioms force both sides to vanish.",
+    "correspondence": {
+      "conclusion": "The norm of the sum of powered means of squared inputs is bounded above by the norm of the reciprocal power of the aggregate three-factor product in the prescribed order.",
+      "correspondence": "The formal target reindexes each family by the finite type of its size, uses matrix multiplication for the two input squares and spectral functional calculus for real powers, and preserves all norm quantifiers and the comparison direction.",
+      "definitions": "Positive definite complex matrices, spectral real powers, the weighted geometric mean, and two-sided unitarily invariant norms have their usual matrix-analysis meanings.",
+      "hypotheses": "Both positive definite families have the same nonempty finite index set. The real weight is in the closed unit interval, twice the real outer exponent is at least one, and the remaining real parameter is strictly positive.",
+      "reviewer": "site-review-sfGydDMt7jp9Tjdi4KAWfhbqV0uMMpMEbCZw_Yph8Zg",
+      "scope": "The full conjecture on page one hundred ninety-four is audited. Page one hundred ninety-five states the separately numbered broader conjecture with a variable power on the inputs.",
+      "source_statement": "Freewan and Hayajneh state their second conjecture in the Introduction on printed page one hundred ninety-four. The preceding page gives the matrix and mean definitions."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the spectral powers, weighted mean and norm structure used by the statement. The separate refutation references the fixed TrureTuring module.",
+    "domains": "Matrices are complex square matrices of a common finite dimension. The family length is positive. Positivity is required of every input matrix, and the comparison ranges over all unitarily invariant norms on that matrix space.",
+    "nonvacuity": "Identity matrices in positive dimension furnish admissible inputs. The fixed counterexample instantiates both families at length two and uses the Euclidean operator norm.",
+    "preparer": "site-publication-d38b46732a6bc7c3f6ad5a3831458eaa2e6c685c",
+    "reviewer": "site-review-sfGydDMt7jp9Tjdi4KAWfhbqV0uMMpMEbCZw_Yph8Zg",
+    "source_sha256": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2",
+    "target_digest": "35075c6e1dc4d964aabd2a269d5f465935b07c6df29b976da055a1b562b9d2af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shaima’a Freewan",
+      "Mostafa Hayajneh"
+    ],
+    "locator": "Conjecture 2, printed p. 194 of Mathematical Inequalities & Applications 27 (2024), 193–200.",
+    "path": "README.md",
+    "prior_credit": "Freewan and Hayajneh state Conjecture 2 on printed page 194 of their 2024 paper. That paper cites their 2023 article for a restricted result. Trureturing refutes the complete conjecture using two pairs of two-by-two positive definite matrices.",
+    "revision": "d38b46732a6bc7c3f6ad5a3831458eaa2e6c685c",
+    "sha256": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2"
+  },
+  "source_digest": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2",
+  "sources": {
+    "README.md": {
+      "sha256": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- Real spectral powers, used on positive definite matrices. -/\nnoncomputable def FreewanHayajnehMatrixPower {n : ℕ}\n    (X : Matrix (Fin n) (Fin n) ℂ) (q : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun x : ℝ => x ^ q) X\n\n/-- Weighted geometric mean of positive definite matrices. -/\nnoncomputable def FreewanHayajnehWeightedMean {n : ℕ}\n    (X Y : Matrix (Fin n) (Fin n) ℂ) (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  FreewanHayajnehMatrixPower X (1 / 2) *\n    FreewanHayajnehMatrixPower\n      (FreewanHayajnehMatrixPower X (-1 / 2) * Y *\n        FreewanHayajnehMatrixPower X (-1 / 2)) t *\n    FreewanHayajnehMatrixPower X (1 / 2)\n\n/-- A norm on complex square matrices invariant under left and right unitary multiplication. -/\nstructure FreewanHayajnehUINorm (n : ℕ) where\n  N : Matrix (Fin n) (Fin n) ℂ → ℝ\n  nonneg : ∀ X, 0 ≤ N X\n  eq_zero_iff : ∀ X, N X = 0 ↔ X = 0\n  add_le : ∀ X Y, N (X + Y) ≤ N X + N Y\n  smul_eq : ∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X\n  unitary_invariant : ∀ (U V : Matrix.unitaryGroup (Fin n) ℂ) X,\n    N (U.val * X * V.val) = N X\n\n/-- Freewan–Hayajneh (2024), Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 1 ≤ m → ∀ A B : Fin m → Matrix (Fin n) (Fin n) ℂ,\n    (∀ i, (A i).PosDef) → (∀ i, (B i).PosDef) →\n    ∀ t : ℝ, 0 ≤ t → t ≤ 1 → ∀ r : ℝ, 1 ≤ 2 * r → ∀ p : ℝ, 0 < p →\n    ∀ N : FreewanHayajnehUINorm n,\n      N.N (∑ i, FreewanHayajnehMatrixPower\n        (FreewanHayajnehWeightedMean (A i ^ 2) (B i ^ 2) t) r) ≤\n      N.N (FreewanHayajnehMatrixPower\n        (FreewanHayajnehMatrixPower (∑ i, A i) ((1 - t) * p * r) *\n          FreewanHayajnehMatrixPower (∑ i, B i) (2 * t * p * r) *\n          FreewanHayajnehMatrixPower (∑ i, A i) ((1 - t) * p * r)) (1 / p))\n",
+    "state": "preparing",
+    "target_digest": "35075c6e1dc4d964aabd2a269d5f465935b07c6df29b976da055a1b562b9d2af"
+  },
+  "target_id": "proposition"
+}
