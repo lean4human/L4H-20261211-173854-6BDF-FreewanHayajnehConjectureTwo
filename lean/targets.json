@@ -24,6 +24,30 @@
           "value": "该猜想要求对所有酉不变范数比较加权矩阵几何均值的幂之和与由两族矩阵总和构成的三因子乘积的幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The weight includes both endpoints and twice the outer exponent may equal one. The remaining parameter is positive, making its reciprocal valid. Lean also includes the empty matrix space, where the norm axioms force both sides to vanish.",
+        "correspondence": {
+          "conclusion": "The norm of the sum of powered means of squared inputs is bounded above by the norm of the reciprocal power of the aggregate three-factor product in the prescribed order.",
+          "correspondence": "The formal target reindexes each family by the finite type of its size, uses matrix multiplication for the two input squares and spectral functional calculus for real powers, and preserves all norm quantifiers and the comparison direction.",
+          "definitions": "Positive definite complex matrices, spectral real powers, the weighted geometric mean, and two-sided unitarily invariant norms have their usual matrix-analysis meanings.",
+          "hypotheses": "Both positive definite families have the same nonempty finite index set. The real weight is in the closed unit interval, twice the real outer exponent is at least one, and the remaining real parameter is strictly positive.",
+          "reviewer": "site-review-sfGydDMt7jp9Tjdi4KAWfhbqV0uMMpMEbCZw_Yph8Zg",
+          "scope": "The full conjecture on page one hundred ninety-four is audited. Page one hundred ninety-five states the separately numbered broader conjecture with a variable power on the inputs.",
+          "source_statement": "Freewan and Hayajneh state their second conjecture in the Introduction on printed page one hundred ninety-four. The preceding page gives the matrix and mean definitions."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the spectral powers, weighted mean and norm structure used by the statement. The separate refutation references the fixed TrureTuring module.",
+        "domains": "Matrices are complex square matrices of a common finite dimension. The family length is positive. Positivity is required of every input matrix, and the comparison ranges over all unitarily invariant norms on that matrix space.",
+        "evidence": {
+          "audit_sha256": "f80ec2dbde9dae0264eea7cde7ef5c78aa99b1efa159518138c2b4b9c39bb85e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4c5de9922c072a9fb9c980ce846cdda7310a199cba6778f440bcfb737765504"
+        },
+        "nonvacuity": "Identity matrices in positive dimension furnish admissible inputs. The fixed counterexample instantiates both families at length two and uses the Euclidean operator norm.",
+        "preparer": "site-publication-d38b46732a6bc7c3f6ad5a3831458eaa2e6c685c",
+        "reviewer": "site-review-sfGydDMt7jp9Tjdi4KAWfhbqV0uMMpMEbCZw_Yph8Zg",
+        "source_sha256": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2",
+        "target_digest": "35075c6e1dc4d964aabd2a269d5f465935b07c6df29b976da055a1b562b9d2af"
+      },
       "source": {
         "authors": [
           "Shaima’a Freewan",
@@ -35,7 +59,7 @@
         "revision": "d38b46732a6bc7c3f6ad5a3831458eaa2e6c685c",
         "sha256": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35075c6e1dc4d964aabd2a269d5f465935b07c6df29b976da055a1b562b9d2af"
     }
   }
