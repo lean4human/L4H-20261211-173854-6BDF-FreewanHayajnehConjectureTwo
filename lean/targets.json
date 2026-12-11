@@ -26,14 +26,14 @@
       },
       "source": {
         "authors": [
-          "S. Freewan",
-          "M. Hayajneh"
+          "Shaima’a Freewan",
+          "Mostafa Hayajneh"
         ],
         "locator": "Conjecture 2, printed p. 194 of Mathematical Inequalities & Applications 27 (2024), 193–200.",
         "path": "README.md",
-        "prior_credit": "Freewan and Hayajneh first proposed the inequality in their 2023 paper and restated it in 2024. Trureturing refutes the universal claim using two pairs of two-by-two positive definite matrices. The fixed Lean declaration and its parameters are recorded in the proof reference.",
-        "revision": "a3743a4a0d2e7f4d7880557cdf5fec3928c203df",
-        "sha256": "05e53690b14f611a8b8a5c7b18c9901d1841e02662779567797dfe0cb87fa7cf"
+        "prior_credit": "Freewan and Hayajneh state Conjecture 2 on printed page 194 of their 2024 paper. That paper cites their 2023 article for a restricted result. Trureturing refutes the complete conjecture using two pairs of two-by-two positive definite matrices.",
+        "revision": "d38b46732a6bc7c3f6ad5a3831458eaa2e6c685c",
+        "sha256": "c79a95166e9926b36bd7f33277b7854c6a6fd635549743e729098bf5fe8998c2"
       },
       "state": "preparing",
       "target_digest": "35075c6e1dc4d964aabd2a269d5f465935b07c6df29b976da055a1b562b9d2af"
